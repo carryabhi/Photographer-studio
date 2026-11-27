@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RR Studio Photo Planner</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f5;--card:#fff;--tx:#1d1b19;--mu:#7a746c;--ac:#c2410c;--bd:#e6e1da;--ok:#15803d;--okb:#e8f5ec;--bk:#b91c1c;--bkb:#fdeaea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151413;--card:#211f1d;--tx:#f2eee8;--mu:#a39b90;--ac:#fb923c;--bd:#35312d;--ok:#4ade80;--okb:#16301f;--bk:#f87171;--bkb:#3a1d1d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151413;--card:#211f1d;--tx:#f2eee8;--mu:#a39b90;--ac:#fb923c;--bd:#35312d;--ok:#4ade80;--okb:#16301f;--bk:#f87171;--bkb:#3a1d1d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+header{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:18px;margin:0}h3{font-size:15px;margin:16px 0 4px}
+.tabs{display:flex;gap:5px;padding:0 16px 8px}
+.tabs button{flex:1;padding:9px 2px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:12px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:0 16px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mu{color:var(--mu);font-size:13px}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+.pill.c,.g{color:var(--ok);border-color:var(--ok)}.pill.b,.rd{color:var(--bk);border-color:var(--bk)}
+span.g,span.rd{border:0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts button,.acts a,.sm{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:none;color:var(--tx);text-decoration:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;border:0;border-radius:99px;padding:14px 20px;font-size:16px;font-weight:600;box-shadow:0 4px 14px #0004;z-index:5}
+.alert{background:var(--ac);color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.alert button{background:#fff3;color:#fff;border:0;border-radius:8px;padding:4px 10px}
+dialog{width:min(480px,94vw);border:1px solid var(--bd);border-radius:16px;background:var(--bg);color:var(--tx);padding:16px;max-height:92vh}
+dialog::backdrop{background:#0007}
+label{display:block;font-size:13px;color:var(--mu);margin-top:10px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:11px;border-radius:10px;border:0;background:var(--ac);color:#fff;font-size:16px;flex:1}
+.btn.s{background:none;border:1px solid var(--bd);color:var(--tx)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal div{padding:9px 0;border-radius:8px;font-size:14px;border:1px solid transparent;position:relative;cursor:pointer}
+.cal .h{color:var(--mu);font-size:12px;cursor:default}
+.cal .free{background:var(--okb);border-color:var(--ok)}
+.cal .bk{background:var(--bkb);border-color:var(--bk);font-weight:700}
+.cal .past{opacity:.45}.cal .today{text-decoration:underline}
+.cal .sel{outline:3px solid var(--tx)}
+.cal i{position:absolute;top:-5px;right:-2px;background:var(--tx);color:var(--bg);font-style:normal;font-size:11px;min-width:18px;height:18px;border-radius:9px;line-height:18px;font-weight:700}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sum .card{margin:6px 0;text-align:center}.sum b{font-size:19px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.chip.on{background:var(--tx);color:var(--bg)}
+.empty{text-align:center;color:var(--mu);padding:24px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;font-size:14px;border-bottom:1px solid var(--bd);text-align:left}td.r,th.r{text-align:right}
+.tot td{font-weight:700;border-top:2px solid var(--tx)}
+#ov{position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:20;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 40px}
+.sh{background:#fff;color:#111;border:1px solid var(--bd);border-radius:10px;padding:16px;max-width:720px;margin:10px auto}
+.sh input,.sh textarea{background:transparent;color:#111;border:0;border-bottom:1px dashed #bbb;border-radius:0;padding:4px 2px;width:100%}
+.sh td,.sh th{border-color:#ddd;color:#111}.sh .mu{color:#666}
+@media print{header,.tabs,.fab,.noprint,#alerts{display:none!important}body{padding:0;background:#fff}
+body.pi #app{display:none}body.pi #ov{position:static;padding:0;overflow:visible}
+.sh{border:0;max-width:none;padding:0}.sh input,.sh textarea{border:0!important;padding:0}.card{break-inside:avoid}}
+</style></head><body>
+<div id="app">
+<header><h1>📷 RR Studio Photo Planner</h1><button id="nbtn" class="pill" style="background:none">🔔 Alerts</button></header>
+<div class="tabs" id="tabs"></div>
+<main><div id="alerts"></div><div id="view"></div></main>
+<button class="fab" id="add">+ New booking</button>
+</div>
+
+<dialog id="dlg"><form method="dialog" onsubmit="return false">
+<h2 id="dt" style="margin:0;font-size:18px">New booking</h2>
+<label>Client name<input id="client"></label>
+<div class="g2"><label>Event type<select id="type"></select></label><label>Client phone<input id="phone" type="tel"></label></div>
+<div class="g2"><label>Date<input id="date" type="date"></label><label>Start time<input id="start" type="time"></label></div>
+<div class="g2"><label>End time<input id="end" type="time"></label><label>Reminder<select id="rem"><option value="0">None</option><option value="60">1 hour before</option><option value="180">3 hours before</option><option value="1440">1 day before</option><option value="10080">1 week before</option></select></label></div>
+<label>Venue / address<input id="venue"></label>
+<label>Total fee (₹)<input id="fee" type="number" inputmode="numeric"></label>
+<div class="g2" id="advbox"><label>Advance received now (₹)<input id="adv" type="number" inputmode="numeric"></label><label>Paid by<select id="advm"></select></label></div>
+<div class="g2"><label>Assigned photographer<input id="assignee" list="mem" placeholder="Name"></label><label>Team payout agreed (₹)<input id="crew" type="number" inputmode="numeric"></label></div>
+<datalist id="mem"></datalist>
+<label>Event details (shot list, timings, deliverables)<textarea id="notes" rows="3"></textarea></label>
+<div class="acts" style="margin-top:14px"><button class="btn s" id="cancel" type="button">Cancel</button><button class="btn" id="save" type="button">Save</button></div>
+</form></dialog>
+
+<dialog id="pdlg"><form method="dialog" onsubmit="return false">
+<h2 style="margin:0;font-size:18px">Payment entry</h2>
+<label>Type<select id="ptype"></select></label>
+<label>Order<select id="pbook"></select></label>
+<label id="rm">Team member<input id="pmem" list="mem"></label>
+<label id="rc">Expense category<select id="pcat"></select></label>
+<div class="g2"><label>Amount (₹)<input id="pamt" type="number" inputmode="numeric"></label><label>Date<input id="pdate" type="date"></label></div>
+<label>Method<select id="pmeth"></select></label>
+<label>Note<input id="pnote"></label>
+<div class="acts" style="margin-top:14px"><button class="btn s" id="pcancel" type="button">Cancel</button><button class="btn" id="psave" type="button">Save</button></div>
+</form></dialog>
+
+<div id="ov" hidden>
+<div class="acts noprint" style="max-width:720px;margin:0 auto"><button id="ovc">← Back</button><button id="ovp" class="btn" style="flex:none;padding:8px 14px;font-size:14px">🖨 Print / Save PDF</button><button id="ovs">Share as text</button></div>
+<div class="mu noprint" style="max-width:720px;margin:6px auto">All fields are editable: change amounts, add lines, edit discount or received before printing.</div>
+<div class="sh" id="sheet"></div>
+</div>
+
+<script>
+const EV=["Wedding","Pre-wedding","Engagement","Birthday","Baby shower","Anniversary","Maternity","Corporate","Portrait","Other"],
+METH=["PhonePe","Google Pay","Paytm","Other UPI","Cash","Bank transfer","Cheque","Card"],
+CATS=["Travel","Equipment","Editing / Album","Printing","Rent","Marketing","Salary","Other"],
+TL={in:"Received from client",out:"Paid to team",tin:"Taken from team",exp:"Expense"},
+TABS=[["cal","Calendar"],["ord","Orders"],["pay","Payments"],["team","Team"],["pl","Profit/Loss"]];
+const $=i=>document.getElementById(i),pad=n=>(n<10?"0":"")+n,ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st=b=>new Date(b.date+"T"+(b.start||"00:00")),en=b=>new Date(b.date+"T"+(b.end||b.start||"00:00"));
+const fd=k=>k?new Date(k+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+const fmtD=b=>st(b).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const fmtT=t=>{if(!t)return"";const p=t.split(":"),h=+p[0];return(h%12||12)+":"+p[1]+(h<12?" AM":" PM")};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let B=ld("rr.b",[]),P=ld("rr.p",[]),T=ld("rr.t",[]),S=ld("rr.s",{}),ST=ld("rr.st",{name:"RR Studio",phone:"",addr:"",upi:""}),DB=null;
+let tab="cal",sub="up",selDay=null,cm=new Date(),pf="all",per="m0",editB=null,editP=null,INV=null;
+const opts=a=>a.map(o=>`<option>${o}</option>`).join("");
+$("type").innerHTML=opts(EV);$("advm").innerHTML=opts(METH);$("pmeth").innerHTML=opts(METH);$("pcat").innerHTML=opts(CATS);
+$("ptype").innerHTML=Object.keys(TL).map(k=>`<option value="${k}">${TL[k]}</option>`).join("");
+const sumP=f=>P.filter(f).reduce((s,p)=>s+(+p.amt||0),0);
+const paidIn=b=>sumP(p=>p.bookingId==b.id&&p.type=="in"),due=b=>Math.max(0,(+b.fee||0)-paidIn(b));
+const teamNet=b=>sumP(p=>p.bookingId==b.id&&p.type=="out")-sumP(p=>p.bookingId==b.id&&p.type=="tin"),cdue=b=>Math.max(0,(+b.crew||0)-teamNet(b));
+const members=()=>{const m=T.slice();B.forEach(b=>{if(b.assignee&&!m.includes(b.assignee))m.push(b.assignee)});P.forEach(p=>{if(p.member&&!m.includes(p.member))m.push(p.member)});return m};
+function put(col,o){if(DB){const x={};Object.keys(o).forEach(k=>{if(o[k]!==undefined&&k!="id")x[k]=o[k]});DB.collection(col).doc(String(o.id)).set(x).catch(()=>{})}else sv(col=="bookings"?"rr.b":"rr.p",col=="bookings"?B:P)}
+function rm(col,id){if(DB)DB.doc(col+"/"+id).delete().catch(()=>{});else sv(col=="bookings"?"rr.b":"rr.p",col=="bookings"?B:P)}
+function persistT(){if(DB)DB.doc("meta/team").set({members:T}).catch(()=>{});else sv("rr.t",T)}
+const phone=p=>esc(String(p||"").replace(/[^0-9+]/g,""));
+function calLink(b){const g=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00";return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(b.type+" shoot – "+b.client)+"&dates="+g(st(b))+"/"+g(en(b))+"&location="+encodeURIComponent(b.venue||"")+"&details="+encodeURIComponent(b.notes||"")}
+const summary=b=>`📷 ${b.type} shoot – ${b.client}\n${fmtD(b)}, ${fmtT(b.start)}${b.end?" – "+fmtT(b.end):""}${b.venue?"\n📍 "+b.venue:""}${b.assignee?"\n👤 "+b.assignee:""}${b.notes?"\n\n"+b.notes:""}`;
+const send=(t,title)=>{if(navigator.share)navigator.share({title,text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")};
+function card(b){const d=due(b),c=cdue(b);
+return`<div class="card"><div class="row"><div><b>${esc(b.client)}</b><div class="mu">${esc(b.type)} · ${fmtD(b)}</div><div class="mu">🕒 ${fmtT(b.start)}${b.end?" – "+fmtT(b.end):""}${b.venue?" · 📍 "+esc(b.venue):""}</div>${b.assignee?`<div class="mu">👤 ${esc(b.assignee)}</div>`:""}</div><span class="pill ${d==0&&b.fee?"c":d?"b":""}">${d==0&&b.fee?"Paid":d?"Due "+money(d):"No fee"}</span></div>
+<div class="mu" style="margin-top:4px">Fee ${money(b.fee)} · Received ${money(paidIn(b))}${+b.crew?` · Team ${money(b.crew)} (pending ${money(c)})`:""}</div>
+${b.notes?`<div class="mu" style="margin-top:6px;white-space:pre-wrap">${esc(b.notes)}</div>`:""}
+<div class="acts"><button data-a="rec" data-i="${esc(b.id)}">+ Payment</button><button data-a="inv" data-i="${esc(b.id)}">🧾 Invoice</button><button data-a="share" data-i="${esc(b.id)}">Share</button><a href="${calLink(b)}" target="_blank" rel="noopener">Calendar</a>${b.phone?`<a href="tel:${phone(b.phone)}">Call</a>`:""}<button data-a="edit" data-i="${esc(b.id)}">Edit</button><button data-a="del" data-i="${esc(b.id)}">Delete</button></div></div>`}
+function calView(){const y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=ymd(new Date()),cnt={};
+B.forEach(b=>cnt[b.date]=(cnt[b.date]||0)+1);let h=`<div class="row" style="align-items:center;margin:6px 0 10px"><button class="sm" data-m="-1">◀</button><b>${cm.toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b><button class="sm" data-m="1">▶</button></div><div class="cal">`+"SMTWTFS".split("").map(d=>`<div class="h">${d}</div>`).join("");
+let bd=0;for(let i=0;i<f;i++)h+="<div></div>";
+for(let d=1;d<=n;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),c=cnt[k]||0;if(c)bd++;h+=`<div data-d="${k}" class="${c?"bk":"free"}${k<td?" past":""}${k==td?" today":""}${selDay==k?" sel":""}">${d}${c>1?`<i>${c}</i>`:""}</div>`}
+h+=`</div><div class="mu" style="margin-top:8px">🟩 Available &nbsp; 🟥 Booked &nbsp; ① badge = number of orders that day · ${bd} booked / ${n-bd} free days this month</div>`;
+if(selDay){const l=B.filter(b=>b.date==selDay).sort((a,b)=>st(a)-st(b));h+=`<h3>${fd(selDay)} · ${l.length?l.length+" order"+(l.length>1?"s":""):"Available ✓"}</h3>`+(l.length>1?`<div class="alert">⚠ ${l.length} orders on this day</div>`:"")+(l.length?l.map(card).join(""):`<div class="acts"><button data-a="bookday">+ Book this date</button></div>`)}
+return h}
+function ordView(){const now=new Date(),s=B.slice().sort((a,b)=>st(a)-st(b)),l=sub=="up"?s.filter(b=>en(b)>=now):s.filter(b=>en(b)<now).reverse();
+return`<div class="chips"><button class="chip ${sub=="up"?"on":""}" data-sub="up">Upcoming</button><button class="chip ${sub=="past"?"on":""}" data-sub="past">Past</button></div>`+(l.length?l.map(card).join(""):`<div class="empty">No ${sub=="up"?"upcoming":"past"} orders.</div>`)}
+function payRow(p){const b=B.find(x=>x.id==p.bookingId),pos=p.type=="in"||p.type=="tin";
+return`<div class="card"><div class="row"><div><b>${TL[p.type]}${p.type=="exp"?" · "+esc(p.cat||""):""}</b><div class="mu">${fd(p.date)} · ${esc(p.method||"")}${b?" · "+esc(b.client):""}${p.member?" · 👤 "+esc(p.member):""}</div>${p.note?`<div class="mu">${esc(p.note)}</div>`:""}</div><b class="${pos?"g":"rd"}">${pos?"+":"−"}${money(p.amt)}</b></div><div class="acts"><button data-a="pedit" data-i="${esc(p.id)}">Edit</button><button data-a="pdel" data-i="${esc(p.id)}">Delete</button></div></div>`}
+function payView(){const mo=ymd(new Date()).slice(0,7),pc=B.filter(b=>due(b)>0).sort((a,b)=>st(a)-st(b)),pt=B.filter(b=>cdue(b)>0).sort((a,b)=>st(a)-st(b));
+const tc=pc.reduce((s,b)=>s+due(b),0),tt=pt.reduce((s,b)=>s+cdue(b),0),rin=sumP(p=>p.type=="in"&&(p.date||"").slice(0,7)==mo),rout=sumP(p=>(p.type=="out"||p.type=="exp")&&(p.date||"").slice(0,7)==mo)-sumP(p=>p.type=="tin"&&(p.date||"").slice(0,7)==mo);
+let h=`<div class="sum"><div class="card"><span class="mu">Pending from clients</span><b class="rd">${money(tc)}</b></div><div class="card"><span class="mu">Pending to team</span><b class="rd">${money(tt)}</b></div><div class="card"><span class="mu">Received this month</span><b class="g">${money(rin)}</b></div><div class="card"><span class="mu">Paid out this month</span><b>${money(rout)}</b></div></div>`;
+h+=`<h3>Orders with client payment pending</h3>`+(pc.length?pc.map(b=>`<div class="card"><div class="row"><div><b>${esc(b.client)}</b><div class="mu">${esc(b.type)} · ${fmtD(b)}</div></div><span class="pill b">Due ${money(due(b))}</span></div><div class="acts"><button data-a="rec" data-i="${esc(b.id)}">Receive payment</button>${b.phone?`<a href="tel:${phone(b.phone)}">Call</a>`:""}<button data-a="inv" data-i="${esc(b.id)}">🧾 Invoice</button></div></div>`).join(""):`<div class="empty">No client dues 🎉</div>`);
+h+=`<h3>Team payments pending</h3>`+(pt.length?pt.map(b=>`<div class="card"><div class="row"><div><b>${esc(b.assignee||"Unassigned")}</b><div class="mu">${esc(b.client)} · ${fmtD(b)}</div></div><span class="pill b">Due ${money(cdue(b))}</span></div><div class="acts"><button data-a="tpay" data-i="${esc(b.id)}">Pay team member</button></div></div>`).join(""):`<div class="empty">No team dues.</div>`);
+const fl=P.filter(p=>pf=="all"||p.type==pf).sort((a,b)=>(b.date||"")<(a.date||"")?-1:1);
+h+=`<h3>Payment history</h3><div class="chips">`+["all","in","out","tin","exp"].map(k=>`<button class="chip ${pf==k?"on":""}" data-pf="${k}">${k=="all"?"All":TL[k]}</button>`).join("")+`</div>`+(fl.length?fl.map(payRow).join(""):`<div class="empty">No entries yet. Tap “+ Payment”.</div>`);return h}
+function teamView(){const m=members(),now=new Date();let h=`<div class="mu">${DB?"👥 Shared workspace: people you invite with edit access see these entries live.":"Data is stored on this device. Sign in to claude.ai to share with your team."}</div><div class="row" style="margin:10px 0"><input id="nm" placeholder="Add photographer / assistant"><button class="btn" id="addm" style="flex:none;padding:10px 16px" type="button">Add</button></div>`;
+if(!m.length)return h+`<div class="empty">No team members yet.</div>`;
+return h+m.map(n=>{const bs=B.filter(b=>b.assignee==n),agreed=bs.reduce((s,b)=>s+(+b.crew||0),0),paid=sumP(p=>p.member==n&&p.type=="out")-sumP(p=>p.member==n&&p.type=="tin"),up=bs.filter(b=>en(b)>=now).sort((a,b)=>st(a)-st(b));
+return`<div class="card"><div class="row"><b>${esc(n)}</b><span class="pill ${agreed-paid>0?"b":"c"}">Pending ${money(Math.max(0,agreed-paid))}</span></div><div class="mu">${bs.length} shoots · Agreed ${money(agreed)} · Paid ${money(paid)}</div>${up.slice(0,3).map(b=>`<div class="mu">📅 ${fmtD(b)} – ${esc(b.client)}</div>`).join("")}<div class="acts"><button data-a="pm" data-n="${esc(n)}">Pay</button><button data-a="tm" data-n="${esc(n)}">Taken back</button></div></div>`}).join("")}
+function plView(){const now=new Date(),y=now.getFullYear(),ym=ymd(now).slice(0,7),lm=ymd(new Date(y,now.getMonth()-1,1)).slice(0,7);
+const ok=d=>d&&(per=="all"||(per=="m0"&&d.slice(0,7)==ym)||(per=="m1"&&d.slice(0,7)==lm)||(per=="y0"&&d.slice(0,4)==""+y)||(per=="y1"&&d.slice(0,4)==""+(y-1)));
+const inc=P.filter(p=>p.type=="in"&&ok(p.date)),by={};inc.forEach(p=>{const b=B.find(x=>x.id==p.bookingId),k=b?b.type:"Other income";by[k]=(by[k]||0)+(+p.amt||0)});
+const ti=inc.reduce((s,p)=>s+(+p.amt||0),0),to=sumP(p=>p.type=="out"&&ok(p.date)),tk=sumP(p=>p.type=="tin"&&ok(p.date)),tn=to-tk,ex={};
+P.filter(p=>p.type=="exp"&&ok(p.date)).forEach(p=>{ex[p.cat||"Other"]=(ex[p.cat||"Other"]||0)+(+p.amt||0)});const te=Object.values(ex).reduce((a,b)=>a+b,0),net=ti-tn-te;
+const r=(l,v,c)=>`<tr><td>${l}</td><td class="r ${c||""}">${money(v)}</td></tr>`,lab={m0:"This month",m1:"Last month",y0:"This year",y1:"Last year",all:"All time"}[per];
+const ob=B.filter(b=>ok(b.date)).sort((a,b)=>st(a)-st(b)),pr=b=>paidIn(b)-teamNet(b);
+return`<div class="row noprint" style="align-items:center"><select id="per" style="width:auto">${[["m0","This month"],["m1","Last month"],["y0","This year"],["y1","Last year"],["all","All time"]].map(o=>`<option value="${o[0]}"${per==o[0]?" selected":""}>${o[1]}</option>`).join("")}</select><button class="sm" data-a="printpl">🖨 Print</button></div>
+<h3>RR Studio · Profit &amp; Loss · ${lab}</h3><div class="card"><div class="mu">Net ${net>=0?"profit":"loss"}</div><b class="${net>=0?"g":"rd"}" style="font-size:26px">${money(Math.abs(net))}</b>${ti?`<div class="mu">Margin ${Math.round(net/ti*100)}%</div>`:""}</div>
+<div class="card"><table><tr><th colspan="2">Income (payments received)</th></tr>${Object.keys(by).map(k=>r(esc(k),by[k])).join("")||r("No income",0)}<tr class="tot"><td>Total income</td><td class="r">${money(ti)}</td></tr>
+<tr><th colspan="2">Expenses</th></tr>${r("Team paid",to)}${tk?r("Taken back from team",-tk):""}${Object.keys(ex).map(k=>r(esc(k),ex[k])).join("")}<tr class="tot"><td>Total expenses</td><td class="r">${money(tn+te)}</td></tr>
+<tr class="tot"><td>Net ${net>=0?"profit":"loss"}</td><td class="r ${net>=0?"g":"rd"}">${money(net)}</td></tr></table></div>
+<h3>Order-wise (events in period)</h3><div class="card" style="overflow-x:auto"><table><tr><th>Order</th><th class="r">Fee</th><th class="r">Received</th><th class="r">Team</th><th class="r">Profit</th></tr>${ob.map(b=>`<tr><td>${esc(b.client)}<div class="mu">${esc(b.type)} · ${fd(b.date)}</div></td><td class="r">${money(b.fee)}</td><td class="r">${money(paidIn(b))}</td><td class="r">${money(teamNet(b))}</td><td class="r ${pr(b)>=0?"g":"rd"}">${money(pr(b))}</td></tr>`).join("")||`<tr><td colspan="5">No orders.</td></tr>`}</table></div>
+<div class="mu">Cash basis: income counts when payment is received. Still to receive from clients: ${money(B.reduce((s,b)=>s+due(b),0))} · Still to pay team: ${money(B.reduce((s,b)=>s+cdue(b),0))}</div>`}
+function render(){$("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab==t[0]?"on":""}">${t[1]}</button>`).join("");
+$("mem").innerHTML=members().map(n=>`<option value="${esc(n)}">`).join("");$("add").textContent=tab=="pay"?"+ Payment":"+ New booking";
+$("view").innerHTML={cal:calView,ord:ordView,pay:payView,team:teamView,pl:plView}[tab]()}
+function checkAlerts(){const now=Date.now();let h="";B.forEach(b=>{const x=S[b.id]||{};if(!+b.rem||x.d)return;const t=st(b).getTime();
+if(now>=t-b.rem*60000&&now<t+36e5){h+=`<div class="alert"><span>⏰ ${esc(b.type)} – ${esc(b.client)}, ${fmtD(b)} at ${fmtT(b.start)}</span><button data-a="dis" data-i="${esc(b.id)}">Dismiss</button></div>`;
+if(!x.n&&window.Notification&&Notification.permission=="granted"){try{new Notification("Shoot reminder",{body:b.client+" · "+fmtT(b.start)})}catch(e){}S[b.id]=Object.assign(x,{n:1});sv("rr.s",S)}}});$("alerts").innerHTML=h}
+const F=["client","type","phone","date","start","end","rem","venue","fee","assignee","crew","notes"];
+function openForm(b){editB=b?b.id:null;$("dt").textContent=b?"Edit booking":"New booking";$("advbox").hidden=!!b;
+F.forEach(i=>$(i).value=b?(b[i]==null?"":b[i]):({start:"10:00",end:"18:00",rem:"1440",type:"Wedding",date:selDay||ymd(new Date())}[i]||""));$("adv").value="";$("dlg").showModal()}
+$("cancel").onclick=()=>$("dlg").close();
+$("save").onclick=()=>{if(!$("client").value.trim()||!$("date").value){alert("Please add a client name and a date.");return}
+const o={};F.forEach(i=>o[i]=$(i).value);o.client=o.client.trim();o.assignee=o.assignee.trim();let b;
+if(editB){b=B.find(x=>x.id==editB);Object.assign(b,o);delete S[b.id];sv("rr.s",S)}else{o.id="b"+Date.now();b=o;B.push(b);
+if(+$("adv").value>0){const p={id:"p"+Date.now(),type:"in",amt:+$("adv").value,date:ymd(new Date()),method:$("advm").value,bookingId:b.id,note:"Advance"};P.push(p);put("pay",p)}}
+put("bookings",b);$("dlg").close();render();checkAlerts()};
+function sug(){if(editP)return;const b=B.find(x=>x.id==$("pbook").value),t=$("ptype").value;if(!b)return;
+if(t=="in")$("pamt").value=due(b)||"";if(t=="out"){$("pamt").value=cdue(b)||"";if(!$("pmem").value)$("pmem").value=b.assignee||""}}
+function payUI(){const t=$("ptype").value;$("rm").hidden=!(t=="out"||t=="tin");$("rc").hidden=t!="exp"}
+function openPay(p,pre){editP=p?p.id:null;const x=p||Object.assign({type:"in",date:ymd(new Date()),method:"PhonePe"},pre||{});
+$("pbook").innerHTML=`<option value="">— none —</option>`+B.slice().sort((a,b)=>st(b)-st(a)).map(b=>`<option value="${esc(b.id)}">${esc(b.client)} · ${fd(b.date)}</option>`).join("");
+$("ptype").value=x.type;$("pbook").value=x.bookingId||"";$("pmem").value=x.member||"";$("pcat").value=x.cat||"Other";$("pamt").value=x.amt||"";$("pdate").value=x.date||ymd(new Date());$("pmeth").value=x.method||"Cash";$("pnote").value=x.note||"";
+payUI();if(!p)sug();$("pdlg").showModal()}
+$("ptype").onchange=()=>{payUI();sug()};$("pbook").onchange=sug;$("pcancel").onclick=()=>$("pdlg").close();
+$("psave").onclick=()=>{const a=+$("pamt").value;if(!(a>0)){alert("Enter an amount.");return}
+const o={type:$("ptype").value,bookingId:$("pbook").value,member:$("pmem").value.trim(),cat:$("pcat").value,amt:a,date:$("pdate").value,method:$("pmeth").value,note:$("pnote").value};
+if(o.type!="out"&&o.type!="tin")o.member="";let p;if(editP){p=P.find(x=>x.id==editP);Object.assign(p,o)}else{o.id="p"+Date.now();p=o;P.push(p)}
+put("pay",p);$("pdlg").close();render()};
+function totals(){let s=0;INV.items.forEach(x=>s+=(+x.q||0)*(+x.r||0));const tot=Math.max(0,s-(+INV.disc||0));return{s,tot,bal:tot-(+INV.rec||0)}}
+function updTot(){INV.items.forEach((x,n)=>{const e=$("ra"+n);if(e)e.textContent=money((+x.q||0)*(+x.r||0))});const t=totals();$("t_sub").textContent=money(t.s);$("t_tot").textContent=money(t.tot);$("t_bal").textContent=money(t.bal)}
+function sheet(){const i=INV,pays=P.filter(p=>p.type=="in"&&p.bookingId==i.bid).sort((a,b)=>a.date<b.date?-1:1),v=(f,x)=>`data-f="${f}" value="${esc(x)}"`,s=(f,ph)=>`data-s="${f}" placeholder="${ph}" value="${esc(ST[f])}"`;
+$("sheet").innerHTML=`<div class="row"><div style="flex:1"><input ${s("name","Studio name")} style="font-size:22px;font-weight:700"><input ${s("phone","Studio phone")}><input ${s("addr","Studio address")}></div><div style="width:150px;text-align:right"><b>INVOICE</b><input ${v("no",i.no)} style="text-align:right"><input type="date" ${v("date",i.date)}></div></div><hr>
+<div class="g2"><div><span class="mu">Bill to</span><input ${v("client",i.client)} placeholder="Client"><input ${v("phone",i.phone)} placeholder="Phone"><input ${v("addr",i.addr)} placeholder="Address"></div><div><span class="mu">Event</span><input ${v("type",i.type)}><input type="date" ${v("evdate",i.evdate)}><input ${v("venue",i.venue)} placeholder="Venue"></div></div>
+<table style="margin-top:12px"><tr><th>Description</th><th>Qty</th><th>Rate</th><th class="r">Amount</th><th class="noprint"></th></tr>${i.items.map((x,n)=>`<tr><td><input data-i="${n}" data-f="d" value="${esc(x.d)}"></td><td style="width:54px"><input type="number" data-i="${n}" data-f="q" value="${esc(x.q)}"></td><td style="width:90px"><input type="number" data-i="${n}" data-f="r" value="${esc(x.r)}"></td><td class="r" id="ra${n}"></td><td class="noprint"><button class="sm" data-a="rmline" data-n="${n}">×</button></td></tr>`).join("")}</table>
+<div class="noprint"><button class="sm" data-a="addline" style="margin:6px 0;color:#111;border-color:#bbb">+ Add line</button></div>
+<table style="margin-left:auto;width:60%;min-width:240px"><tr><td>Subtotal</td><td class="r" id="t_sub"></td></tr><tr><td>Discount (₹)</td><td><input type="number" data-f="disc" value="${esc(i.disc)}" style="text-align:right"></td></tr><tr class="tot"><td>Total</td><td class="r" id="t_tot"></td></tr><tr><td>Received (₹)</td><td><input type="number" data-f="rec" value="${esc(i.rec)}" style="text-align:right"></td></tr><tr class="tot"><td>Balance due</td><td class="r" id="t_bal"></td></tr></table>
+${pays.length?`<div class="mu" style="margin-top:10px">Payments received</div><table>${pays.map(p=>`<tr><td>${fd(p.date)}</td><td>${esc(p.method||"")}</td><td class="r">${money(p.amt)}</td></tr>`).join("")}</table>`:""}
+<div style="margin-top:12px"><span class="mu">Notes</span><textarea data-f="notes" rows="2">${esc(i.notes)}</textarea></div><input ${s("upi","UPI ID for payment (optional)")} style="margin-top:6px">`;updTot()}
+function openInv(b){INV={bid:b.id,no:"RR-"+String(Date.now()).slice(-6),date:ymd(new Date()),client:b.client,phone:b.phone||"",addr:"",type:b.type,evdate:b.date,venue:b.venue||"",items:[{d:b.type+" photography & coverage",q:1,r:+b.fee||0}],disc:0,rec:paidIn(b),notes:"Thank you for choosing us!"};sheet();document.body.classList.add("pi");$("ov").hidden=false;$("ov").scrollTop=0}
+$("sheet").addEventListener("input",e=>{const t=e.target;if(t.dataset.s){ST[t.dataset.s]=t.value;sv("rr.st",ST);return}const f=t.dataset.f;if(!f)return;
+if(t.dataset.i!==undefined){INV.items[+t.dataset.i][f]=f=="d"?t.value:+t.value}else INV[f]=(f=="disc"||f=="rec")?+t.value:t.value;updTot()});
+$("ovc").onclick=()=>{$("ov").hidden=true;document.body.classList.remove("pi")};
+$("ovp").onclick=()=>{try{window.print()}catch(e){alert("Printing is blocked here. Use “Share as text”, or open the app in your browser and print from there.")}};
+$("ovs").onclick=()=>{const t=totals(),i=INV;send(`${ST.name} – Invoice ${i.no}\nDate: ${fd(i.date)}\nClient: ${i.client}\nEvent: ${i.type}, ${fd(i.evdate)}${i.venue?", "+i.venue:""}\n\n`+i.items.map(x=>`${x.d}: ${x.q} × ${money(x.r)} = ${money(x.q*x.r)}`).join("\n")+`\n\nTotal: ${money(t.tot)}${+i.disc?" (after discount "+money(i.disc)+")":""}\nReceived: ${money(i.rec)}\nBalance due: ${money(t.bal)}`+(ST.upi?"\nPay via UPI: "+ST.upi:""),"Invoice "+i.no)};
+$("add").onclick=()=>tab=="pay"?openPay():openForm();
+$("nbtn").onclick=()=>{if(!window.Notification){alert("Notifications aren’t supported here. In-app alerts still show when the app is open.");return}Notification.requestPermission().then(p=>$("nbtn").textContent=p=="granted"?"🔔 Alerts on":"🔕 Blocked")};
+if(window.Notification&&Notification.permission=="granted")$("nbtn").textContent="🔔 Alerts on";
+document.addEventListener("change",e=>{if(e.target.id=="per"){per=e.target.value;render()}});
+document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
+if(t.id=="addm"){const v=$("nm").value.trim();if(v&&!members().includes(v)){T.push(v);persistT();render()}return}
+if(d.t){tab=d.t;render();return}if(d.sub){sub=d.sub;render();return}if(d.pf){pf=d.pf;render();return}
+if(d.m){cm=new Date(cm.getFullYear(),cm.getMonth()+ +d.m,1);render();return}
+if(d.d){selDay=selDay==d.d?null:d.d;render();return}
+const a=d.a,id=d.i,b=B.find(x=>x.id==id);
+if(a=="bookday"){openForm();return}if(a=="printpl"){window.print();return}
+if(a=="addline"){INV.items.push({d:"",q:1,r:0});sheet();return}if(a=="rmline"){INV.items.splice(+d.n,1);sheet();return}
+if(a=="pm"){openPay(null,{type:"out",member:d.n});return}if(a=="tm"){openPay(null,{type:"tin",member:d.n});return}
+if(a=="pedit"){openPay(P.find(x=>x.id==id));return}
+if(a=="pdel"&&confirm("Delete this payment entry?")){P=P.filter(x=>x.id!=id);rm("pay",id);render();return}
+if(a=="dis"){S[id]=Object.assign(S[id]||{},{d:1});sv("rr.s",S);checkAlerts();return}
+if(!b)return;
+if(a=="rec"){const o=Object.assign({type:"in",bookingId:b.id},{});openPay(null,o);return}
+if(a=="tpay"){openPay(null,{type:"out",bookingId:b.id,member:b.assignee||""});return}
+if(a=="inv"){openInv(b);return}if(a=="edit"){openForm(b);return}
+if(a=="del"&&confirm("Delete this booking? Its payment entries stay in history.")){B=B.filter(x=>x.id!=id);rm("bookings",id);render();checkAlerts();return}
+if(a=="share")send(summary(b)+"\n\nAdd to calendar: "+calLink(b),"Shoot booking")});
+render();checkAlerts();setInterval(checkAlerts,30000);
+(function(){if(!(window.claude&&claude.use))return;claude.use("db").then(d=>{if(!d)return;DB=d;
+d.collection("bookings").onSnapshot(sn=>{B=sn.docs.map(x=>Object.assign({id:x.id},x.data()));render();checkAlerts()},()=>{});
+d.collection("pay").onSnapshot(sn=>{P=sn.docs.map(x=>Object.assign({id:x.id},x.data()));render()},()=>{});
+d.doc("meta/team").onSnapshot(sn=>{const v=sn.exists&&sn.data();T=(v&&v.members)||[];render()},()=>{})}).catch(()=>{})})();
+</script></body></html>
